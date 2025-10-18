@@ -11,12 +11,26 @@ RUN cd /temp/prod && bun install --frozen-lockfile --production --ignore-scripts
 
 # Copy production dependencies and source code
 FROM base AS release
+
+# Build arguments for version information
+ARG VERSION=dev
+ARG GIT_SHA=unknown
+
 COPY --from=install /temp/prod/node_modules node_modules
 COPY . .
 
-# Set environment variables
-ENV NODE_ENV=production
-ENV PORT=8000
+# Set build-time environment variables
+ENV VERSION=${VERSION}
+ENV GIT_SHA=${GIT_SHA}
+
+# Runtime required environment variables (must be provided when running container):
+# - DISCORD_TOKEN: Discord bot token
+# - APPLICATION_ID: Discord application ID
+# - DATA_DIR: Data directory path
+# - ENVIRONMENT: Environment (dev/beta/prod)
+# Optional environment variables:
+# - SENTRY_DSN: Sentry DSN for error tracking
+# - PORT: Server port (default: 8000)
 
 # Create data directory
 RUN mkdir -p /app/data

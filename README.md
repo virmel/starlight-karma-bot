@@ -17,7 +17,7 @@ A Discord bot for tracking karma points, built with Bun.
 bun install
 ```
 
-2. Create a `.env` file with the following variables:
+1. Create a `.env` file with the following variables:
 
 ```env
 VERSION=1.0.0
@@ -30,7 +30,7 @@ APPLICATION_ID=your_application_id_here
 DATA_DIR=./data
 ```
 
-3. Create the data directory:
+1. Create the data directory:
 
 ```bash
 mkdir -p ./data
@@ -83,6 +83,43 @@ Run health check:
 ```bash
 bun run health
 ```
+
+## Docker
+
+Build the Docker image with version information:
+
+```bash
+docker build \
+  --build-arg VERSION=1.0.0 \
+  --build-arg GIT_SHA=$(git rev-parse HEAD) \
+  -t starlight-karma-bot .
+```
+
+Run the container:
+
+```bash
+docker run -d \
+  --name karma-bot \
+  -e DISCORD_TOKEN=your_token_here \
+  -e APPLICATION_ID=your_app_id_here \
+  -e DATA_DIR=/app/data \
+  -e ENVIRONMENT=prod \
+  -v $(pwd)/data:/app/data \
+  -p 8000:8000 \
+  starlight-karma-bot
+```
+
+Required runtime environment variables:
+
+- `DISCORD_TOKEN`: Your Discord bot token
+- `APPLICATION_ID`: Your Discord application ID
+- `DATA_DIR`: Data directory path (e.g., `/app/data`)
+- `ENVIRONMENT`: Environment name (`dev`, `beta`, or `prod`)
+
+Optional environment variables:
+
+- `SENTRY_DSN`: Sentry DSN for error tracking
+- `PORT`: Server port (default: 8000)
 
 ## Features
 
