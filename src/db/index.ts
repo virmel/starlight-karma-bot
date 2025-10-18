@@ -9,7 +9,7 @@ import { Person } from "./person.ts";
 import configuration from "../configuration.ts";
 
 export const dataSource = new DataSource({
-  type: "better-sqlite3",
+  type: "sqlite",
   database: `${configuration.dataDir}/glitter.sqlite`,
   synchronize: true,
   logging: true,

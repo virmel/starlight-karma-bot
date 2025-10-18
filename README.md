@@ -134,7 +134,7 @@ Optional environment variables:
 
 - **Runtime:** Bun
 - **Discord:** discord.js v14
-- **Database:** TypeORM with better-sqlite3
+- **Database:** TypeORM with sqlite
 - **Monitoring:** Sentry
 - **Linting:** ESLint with strict TypeScript rules
 - **Formatting:** Prettier

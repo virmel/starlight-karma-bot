@@ -5,6 +5,7 @@ WORKDIR /app
 # Install dependencies into temp directory
 # This will cache dependencies unless they change
 FROM base AS install
+
 RUN mkdir -p /temp/prod
 COPY package.json bun.lock /temp/prod/
 RUN cd /temp/prod && bun install --frozen-lockfile
