@@ -1,11 +1,11 @@
 // required for type orm
 import "reflect-metadata";
 import { DataSource } from "typeorm";
-import { Karma } from "./Karma.ts";
-import { KarmaCounts } from "./KarmaCounts.ts";
-import { KarmaGiven } from "./KarmaGiven.ts";
-import { KarmaReceived } from "./KarmaReceived.ts";
-import { Person } from "./Person.ts";
+import { Karma } from "./karma.ts";
+import { KarmaCounts } from "./karma-counts.ts";
+import { KarmaGiven } from "./karma-given.ts";
+import { KarmaReceived } from "./karma-received.ts";
+import { Person } from "./person.ts";
 import configuration from "../configuration.ts";
 
 export const dataSource = new DataSource({

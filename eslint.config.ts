@@ -14,6 +14,7 @@ import { zodSchemaNaming } from "./eslint-rules/zod-schema-naming.ts";
  */
 const customRulesPlugin = {
   rules: {
+    // eslint-disable-next-line no-restricted-syntax
     "zod-schema-naming": zodSchemaNaming as never,
   },
 };
@@ -21,8 +22,6 @@ const customRulesPlugin = {
 // Note: ESLint caching is enabled via --cache CLI flag in package.json scripts
 export default defineConfig(
   eslint.configs.recommended,
-  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-  // @ts-ignore-error -- https://github.com/typescript-eslint/typescript-eslint/issues/10899
   tseslint.configs.strictTypeChecked,
   tseslint.configs.stylisticTypeChecked,
   {

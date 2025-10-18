@@ -24,7 +24,7 @@ Bun.serve({
       }
 
       return new Response("Not Found", { status: 404 });
-    } catch (_) {
+    } catch {
       return new Response("Not Found", { status: 404 });
     }
   },

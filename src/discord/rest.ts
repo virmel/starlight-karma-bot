@@ -8,14 +8,15 @@ const updateCommands = false;
 
 const rest = new REST({ version: "10" }).setToken(Configuration.discordToken);
 
-try {
-  if (updateCommands) {
+// eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+if (updateCommands) {
+  try {
     const commands = [karmaCommand.toJSON()];
     console.log(commands);
     await rest.put(Routes.applicationCommands(Configuration.applicationId), {
       body: commands,
     });
+  } catch (error) {
+    console.error(error);
   }
-} catch (error) {
-  console.error(error);
 }

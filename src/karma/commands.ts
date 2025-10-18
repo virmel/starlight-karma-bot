@@ -1,16 +1,8 @@
-import { Karma } from "../db/Karma.ts";
-import { KarmaCounts } from "../db/KarmaCounts.ts";
-import { KarmaReceived } from "../db/KarmaReceived.ts";
-import { Person } from "../db/Person.ts";
-import {
-  bold,
-  type ChatInputCommandInteraction,
-  CommandInteraction,
-  inlineCode,
-  SlashCommandBuilder,
-  time,
-  userMention,
-} from "discord.js";
+import { Karma } from "../db/karma.ts";
+import { KarmaCounts } from "../db/karma-counts.ts";
+import { KarmaReceived } from "../db/karma-received.ts";
+import { Person } from "../db/person.ts";
+import { bold, type ChatInputCommandInteraction, inlineCode, SlashCommandBuilder, time, userMention } from "discord.js";
 import { dataSource } from "../db/index.ts";
 import _ from "lodash";
 import client from "../discord/client.ts";
@@ -23,33 +15,22 @@ const karmaCommand = new SlashCommandBuilder()
       .setName("give")
       .setDescription("Give karma to someone")
       .addUserOption((option) =>
-        option
-          .setName("target")
-          .setDescription("The person you'd like to give karma to")
-          .setRequired(true)
+        option.setName("target").setDescription("The person you'd like to give karma to").setRequired(true),
       )
       .addStringOption((option) =>
-        option
-          .setName("reason")
-          .setDescription("An optional reason about why they deserve karma")
-          .setMaxLength(200)
-      )
+        option.setName("reason").setDescription("An optional reason about why they deserve karma").setMaxLength(200),
+      ),
   )
   .addSubcommand((subcommand) =>
-    subcommand
-      .setName("leaderboard")
-      .setDescription("See karma values for everyone on the server")
+    subcommand.setName("leaderboard").setDescription("See karma values for everyone on the server"),
   )
   .addSubcommand((subcommand) =>
     subcommand
       .setName("history")
       .setDescription("View recent changes to a person's karma")
       .addUserOption((option) =>
-        option
-          .setName("target")
-          .setDescription("The person whose karma history you'd like to view")
-          .setRequired(true)
-      )
+        option.setName("target").setDescription("The person whose karma history you'd like to view").setRequired(true),
+      ),
   );
 
 async function getOrCreate(id: string): Promise<Person> {
@@ -57,14 +38,7 @@ async function getOrCreate(id: string): Promise<Person> {
     where: {
       id,
     },
-    relations: [
-      "received",
-      "given",
-      "given.receiver",
-      "given.giver",
-      "received.receiver",
-      "received.giver",
-    ],
+    relations: ["received", "given", "given.receiver", "given.giver", "received.receiver", "received.giver"],
   });
   if (!person) {
     person = new Person();
@@ -76,12 +50,7 @@ async function getOrCreate(id: string): Promise<Person> {
   return person;
 }
 
-async function modifyKarma(
-  giverId: string,
-  receiverId: string,
-  amount: number,
-  reason?: string
-) {
+async function modifyKarma(giverId: string, receiverId: string, amount: number, reason?: string) {
   const giver = await getOrCreate(giverId);
   const receiver = await getOrCreate(receiverId);
 
@@ -106,61 +75,49 @@ async function getKarma(id: string): Promise<number> {
   }
 }
 
-async function handleKarmaGive(interaction: CommandInteraction) {
+async function handleKarmaGive(interaction: ChatInputCommandInteraction) {
   const giverUser = interaction.user;
   const receiverUser = interaction.options.getUser("target", true);
 
   if (receiverUser.bot) {
     await interaction.reply({
-      content: `You can't give karma to ${userMention(
-        receiverUser.id
-      )} because they're a bot`,
+      content: `You can't give karma to ${userMention(receiverUser.id)} because they're a bot`,
       ephemeral: true,
     });
     return;
   }
 
   if (receiverUser.id === giverUser.id) {
-    await modifyKarma(
-      giverUser.id,
-      receiverUser.id,
-      -1,
-      "tried altering their own karma"
-    );
+    await modifyKarma(giverUser.id, receiverUser.id, -1, "tried altering their own karma");
     const newKarma = await getKarma(receiverUser.id);
     await interaction.reply({
-      content: `${userMention(
-        giverUser.id
-      )} tried altering their karma. SMH my head. ${bold(
-        "-1"
+      content: `${userMention(giverUser.id)} tried altering their karma. SMH my head. ${bold(
+        "-1",
       )} karma. They now have ${bold(newKarma.toString())} karma.`,
     });
     return;
   }
 
-  const reason = interaction.options.get("reason", false)?.value as
-    | string
-    | undefined;
+  // eslint-disable-next-line no-restricted-syntax
+  const reason = interaction.options.get("reason", false)?.value as unknown as string | undefined;
   await modifyKarma(giverUser.id, receiverUser.id, 1, reason);
   const newReceiverKarma = await getKarma(receiverUser.id);
   if (reason) {
     await interaction.reply(
       `${userMention(giverUser.id)} gave karma to ${userMention(
-        receiverUser.id
-      )} because ${inlineCode(reason)}. They now have ${bold(
-        newReceiverKarma.toString()
-      )} karma.`
+        receiverUser.id,
+      )} because ${inlineCode(reason)}. They now have ${bold(newReceiverKarma.toString())} karma.`,
     );
   } else {
     await interaction.reply(
       `${userMention(giverUser.id)} gave karma to ${userMention(
-        receiverUser.id
-      )}. They now have ${bold(newReceiverKarma.toString())} karma.`
+        receiverUser.id,
+      )}. They now have ${bold(newReceiverKarma.toString())} karma.`,
     );
   }
 }
 
-async function handleKarmaLeaderboard(interaction: CommandInteraction) {
+async function handleKarmaLeaderboard(interaction: ChatInputCommandInteraction) {
   await interaction.deferReply({ ephemeral: true });
   const karmaCounts = await dataSource.getRepository(KarmaReceived).find({
     select: {
@@ -183,8 +140,7 @@ async function handleKarmaLeaderboard(interaction: CommandInteraction) {
         prev = value.karmaReceived;
 
         // mention the user who called the leaderboard command
-        let user = (await client.users.fetch(value.id, { cache: true }))
-          .username;
+        let user = (await client.users.fetch(value.id, { cache: true })).username;
         if (interaction.user.id === value.id) {
           user = userMention(interaction.user.id);
         }
@@ -195,8 +151,8 @@ async function handleKarmaLeaderboard(interaction: CommandInteraction) {
           rankString = bold(rankString);
         }
 
-        return `${rankString}: ${user} (${value.karmaReceived} karma)`;
-      })
+        return `${rankString}: ${user} (${String(value.karmaReceived)} karma)`;
+      }),
     )
   ).join("\n");
   await interaction.editReply({
@@ -204,7 +160,7 @@ async function handleKarmaLeaderboard(interaction: CommandInteraction) {
   });
 }
 
-async function handleKarmaHistory(interaction: CommandInteraction) {
+async function handleKarmaHistory(interaction: ChatInputCommandInteraction) {
   const target = interaction.options.getUser("target", true);
   const person = await getOrCreate(target.id);
   const str = [...person.given, ...person.received]
@@ -214,7 +170,7 @@ async function handleKarmaHistory(interaction: CommandInteraction) {
     .map((item) => {
       if (target.id === item.giver.id) {
         let message = `${time(item.datetime)} Gave ${bold(
-          item.amount.toString()
+          item.amount.toString(),
         )} karma to ${userMention(item.receiver.id)}`;
         if (item.reason) {
           message += ` for ${inlineCode(item.reason)}`;
@@ -223,7 +179,7 @@ async function handleKarmaHistory(interaction: CommandInteraction) {
       }
       if (target.id === item.receiver.id) {
         let message = `${time(item.datetime)} Received ${bold(
-          item.amount.toString()
+          item.amount.toString(),
         )} karma from ${userMention(item.giver.id)}`;
         if (item.reason) {
           message += ` for ${inlineCode(item.reason)}`;
