@@ -1,17 +1,33 @@
-FROM python:3-slim
-RUN pip install pipenv
-
-RUN mkdir -p /app
+# Use Bun official image as base
+FROM oven/bun:1 AS base
 WORKDIR /app
 
-COPY Pipfile Pipfile.lock .
-RUN pipenv install
+# Install dependencies into temp directory
+# This will cache dependencies unless they change
+FROM base AS install
+RUN mkdir -p /temp/prod
+COPY package.json bun.lockb /temp/prod/
+RUN cd /temp/prod && bun install --frozen-lockfile --production
 
-COPY *.env .
-COPY src src
-COPY assets /assets
-COPY --chmod=0755 start.sh .
+# Copy production dependencies and source code
+FROM base AS release
+COPY --from=install /temp/prod/node_modules node_modules
+COPY . .
 
-EXPOSE 8080
+# Set environment variables
+ENV NODE_ENV=production
+ENV PORT=8000
 
-CMD ["./start.sh"]
+# Create data directory
+RUN mkdir -p /app/data
+
+# Expose the port
+EXPOSE 8000
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+  CMD bun run src/health.ts || exit 1
+
+# Run the application
+USER bun
+CMD ["bun", "run", "src/index.ts"]

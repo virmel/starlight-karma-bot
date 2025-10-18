@@ -1,8 +1,0 @@
-app = "snowy-meadow-1964"
-
-[mounts]
-  source="karma_data"
-  destination="/data"
-
-[deploy]
-  strategy = "immediate"

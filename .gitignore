@@ -1,4 +1,11 @@
+node_modules
 .env
-data/*.json
-.vscode
-__pycache__
+bun.lockb
+*.sqlite
+*.sqlite-journal
+data/
+.eslintcache
+*.tsbuildinfo
+.idea
+*.iml
+dist/

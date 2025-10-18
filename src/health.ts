@@ -1,0 +1,11 @@
+import assert from "node:assert";
+import configuration from "./configuration.ts";
+
+// health check used by Docker
+try {
+  const response = await fetch(`http://127.0.0.1:${configuration.port}/ping`);
+  assert(response.ok);
+  process.exit(0);
+} catch (_) {
+  process.exit(1);
+}
