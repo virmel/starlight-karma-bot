@@ -4,7 +4,7 @@ import { karmaCommand } from "../karma/commands.ts";
 
 // the commands API is rate limited.
 // we only need to update commands when the interfaces have changed.
-const updateCommands = false;
+const updateCommands = true;
 
 const rest = new REST({ version: "10" }).setToken(Configuration.discordToken);
 
