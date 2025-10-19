@@ -120,7 +120,6 @@ Optional environment variables:
 
 - `SENTRY_DSN`: Sentry DSN for error tracking
 - `PORT`: Server port (default: 8000)
-- `DEFAULT_GUILD_ID`: Default Discord server ID for legacy karma migration (only needed if bot is in multiple servers)
 
 ## Features
 

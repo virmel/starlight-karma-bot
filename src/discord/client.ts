@@ -11,7 +11,7 @@ client.once(Events.ClientReady, (readyClient) => {
   console.log(`[Discord] Connected to ${readyClient.guilds.cache.size.toString()} guild(s)`);
 
   // Auto-migrate legacy karma records if needed
-  void autoMigrateLegacyKarma(readyClient);
+  void autoMigrateLegacyKarma();
 });
 
 console.log("[Discord] Logging in to Discord...");
