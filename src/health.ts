@@ -5,7 +5,9 @@ import configuration from "./configuration.ts";
 try {
   const response = await fetch(`http://127.0.0.1:${String(configuration.port)}/ping`);
   assert(response.ok);
+  console.log("[Health] Health check passed");
   process.exit(0);
-} catch {
+} catch (error) {
+  console.error("[Health] Health check failed:", error);
   process.exit(1);
 }

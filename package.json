@@ -10,6 +10,7 @@
   "scripts": {
     "start": "bun run src/index.ts",
     "health": "bun run src/health.ts",
+    "migrate:legacy-karma": "bun run src/migrate-legacy-karma.ts",
     "typecheck": "bunx tsc --noEmit",
     "lint": "bunx eslint --cache .",
     "format": "bunx prettier --check .",

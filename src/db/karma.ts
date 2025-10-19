@@ -20,4 +20,7 @@ export class Karma {
 
   @Column({ type: "text", nullable: true })
   reason!: string | undefined;
+
+  @Column({ type: "text", nullable: true })
+  guildId!: string | null;
 }

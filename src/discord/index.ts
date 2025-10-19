@@ -9,6 +9,9 @@ client.on(Events.InteractionCreate, (interaction) => {
       if (!interaction.isChatInputCommand()) {
         return;
       }
+      console.log(
+        `[Command] User ${interaction.user.tag} (${interaction.user.id}) executed command: /${interaction.commandName}`,
+      );
       switch (interaction.commandName) {
         case "karma":
           await handleKarma(interaction);

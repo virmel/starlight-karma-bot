@@ -18,4 +18,6 @@ export const dataSource = new DataSource({
   migrations: [],
 });
 
+console.log(`[Database] Initializing database connection to ${configuration.dataDir}/glitter.sqlite`);
 await dataSource.initialize();
+console.log("[Database] Database connection initialized successfully");

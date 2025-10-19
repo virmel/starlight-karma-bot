@@ -120,12 +120,15 @@ Optional environment variables:
 
 - `SENTRY_DSN`: Sentry DSN for error tracking
 - `PORT`: Server port (default: 8000)
+- `DEFAULT_GUILD_ID`: Default Discord server ID for legacy karma migration (only needed if bot is in multiple servers)
 
 ## Features
 
 - Give karma to users with `/karma give @user [reason]`
 - View karma leaderboard with `/karma leaderboard`
 - Check karma history with `/karma history @user`
+- **Multi-server support** - karma is tracked separately for each Discord server
+- **Automatic migration** - legacy karma is automatically migrated on startup
 - Persistent SQLite database
 - Static file serving from data directory
 - Health check endpoint at `/ping`

@@ -12,11 +12,16 @@ const rest = new REST({ version: "10" }).setToken(Configuration.discordToken);
 if (updateCommands) {
   try {
     const commands = [karmaCommand.toJSON()];
-    console.log(commands);
+    console.log("[Discord Commands] Updating slash commands...");
+    console.log(
+      `[Discord Commands] Registering ${commands.length.toString()} command(s):`,
+      commands.map((c) => c.name).join(", "),
+    );
     await rest.put(Routes.applicationCommands(Configuration.applicationId), {
       body: commands,
     });
+    console.log("[Discord Commands] Successfully updated application commands");
   } catch (error) {
-    console.error(error);
+    console.error("[Discord Commands] Failed to update commands:", error);
   }
 }
