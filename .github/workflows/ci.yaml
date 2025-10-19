@@ -74,6 +74,9 @@ jobs:
           git config --global user.email "github@sjer.red"
           git config --global user.name "GitHub Actions"
 
+          # Configure gh to use the token and set up git credentials
+          gh auth setup-git
+
           # Clone homelab repository
           git clone --branch=main https://github.com/shepherdjerred/homelab homelab-repo
           cd homelab-repo
