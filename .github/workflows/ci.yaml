@@ -85,8 +85,8 @@ jobs:
           echo "Current versions.ts content:"
           grep "starlight-karma-bot" src/cdk8s/src/versions.ts || echo "Pattern not found"
 
-          # Update version in versions.ts for prod deployment
-          sed -i "s/\"shepherdjerred\/starlight-karma-bot\/prod\": \"[^\"]*\"/\"shepherdjerred\/starlight-karma-bot\/prod\": \"${VERSION}\"/g" src/cdk8s/src/versions.ts
+          # Update version in versions.ts for beta deployment
+          sed -i "s/\"shepherdjerred\/starlight-karma-bot\/beta\": \"[^\"]*\"/\"shepherdjerred\/starlight-karma-bot\/beta\": \"${VERSION}\"/g" src/cdk8s/src/versions.ts
 
           # Debug: Show updated version
           echo "Updated versions.ts content:"
