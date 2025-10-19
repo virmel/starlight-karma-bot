@@ -78,12 +78,27 @@ jobs:
           git clone --branch=main https://github.com/shepherdjerred/homelab homelab-repo
           cd homelab-repo
 
-          # Update version in versions.ts
-          sed -i "s/\"shepherdjerred\/starlight-karma-bot\": \"[^\"]*\"/\"shepherdjerred\/starlight-karma-bot\": \"${VERSION}\"/g" src/cdk8s/src/versions.ts
+          # Debug: Show current version before update
+          echo "Current versions.ts content:"
+          grep "starlight-karma-bot" src/cdk8s/src/versions.ts || echo "Pattern not found"
 
-          # Create branch and commit
+          # Update version in versions.ts for prod deployment
+          sed -i "s/\"shepherdjerred\/starlight-karma-bot\/prod\": \"[^\"]*\"/\"shepherdjerred\/starlight-karma-bot\/prod\": \"${VERSION}\"/g" src/cdk8s/src/versions.ts
+
+          # Debug: Show updated version
+          echo "Updated versions.ts content:"
+          grep "starlight-karma-bot" src/cdk8s/src/versions.ts || echo "Pattern not found"
+
+          # Create branch and commit only if there are changes
           git checkout -b "starlight-karma-bot/${VERSION}"
           git add src/cdk8s/src/versions.ts
+
+          # Check if there are changes to commit
+          if git diff --cached --quiet; then
+            echo "No changes detected. The version might already be up to date or the sed pattern didn't match."
+            exit 1
+          fi
+
           git commit -m "chore: update starlight-karma-bot version to ${VERSION}"
 
           # Push and create PR
